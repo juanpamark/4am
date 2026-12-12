@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <circle cx="60" cy="60" r="58" fill="#E4634A" />
+  <circle cx="60" cy="60" r="52" stroke="#FAF3E8" stroke-width="1.5" stroke-opacity="0.45" />
+  <!-- Hand-crafted fluid 4am wordmark -->
+  <g stroke="#FAF3E8" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 4 -->
+    <path d="M23 41 L19.5 64 L32.5 64 M31 39 L30.5 79" />
+    <!-- a -->
+    <path d="M51 54 C51 43 44 41 41.5 52 C39 63 39.5 76 44 76.5 C48 77 50.5 68 51.5 57 L52 75.5" />
+    <!-- m -->
+    <path d="M59 44 L59 76 M59 53 C61 42 68.5 42 69 53 L69 75.5 M69 53 C71 42 79 42 80 53 L80 73 C80 77 83.5 77 86.5 71" />
+  </g>
+</svg>
