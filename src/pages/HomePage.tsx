@@ -113,8 +113,7 @@ export const HomePage: React.FC = () => {
           </h1>
 
           <p className="hero-tagline">
-            La primera croissanterie artesanal de Bogotá. Mantequilla real y horneo diario desde
-            las 4:00&nbsp;a.&nbsp;m.
+            La primera croissanterie de Bogotá. Hojaldre real, sin atajos.
           </p>
 
           <div className="hero-cta-group">
