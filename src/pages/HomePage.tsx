@@ -4,7 +4,9 @@ import {
   ArrowDown,
   ArrowRight,
   Clock,
+  Coffee,
   Croissant,
+  Gift,
   MapPin,
   Search,
   Truck,
@@ -105,48 +107,94 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* STATIC EDITORIAL INFO BAR (4 COLUMNS DESKTOP / 2x2 MOBILE) */}
-      <section
-        className="info-strip-bar"
-        aria-label="Datos clave de ubicación, horarios y pedidos"
+      {/* CONTINUOUS LEFTWARD INFORMATIVE RIBBON (NON-CLICKABLE) */}
+      <div
+        className="marquee-ribbon"
+        role="region"
+        aria-label="Información de domicilios, tienda física y horarios"
       >
-        <div className="container info-strip-grid">
-          <div className="info-strip-cell">
-            <MapPin size={18} strokeWidth={1.75} aria-hidden="true" />
-            <div>
-              <strong>Puente Largo, Bogotá</strong>
-              <span>Transv. 54 # 103B&#8209;50</span>
-            </div>
-          </div>
-
-          <div className="info-strip-cell">
-            <Clock size={18} strokeWidth={1.75} aria-hidden="true" />
-            <div>
-              <strong>Abiertos todos los días</strong>
-              <span>
-                Lun–Sáb 8AM–7:30PM ·{' '}
-                <span style={{ whiteSpace: 'nowrap' }}>Dom 8AM–6PM</span>
+        <div className="marquee-viewport">
+          <div className="marquee-track">
+            <div className="marquee-group">
+              <span className="marquee-item">
+                <Truck size={16} strokeWidth={1.8} aria-hidden="true" />
+                Domicilios en Bogotá y tienda física
+              </span>
+              <span className="marquee-sep" aria-hidden="true">
+                •
+              </span>
+              <span className="marquee-item">
+                <MapPin size={16} strokeWidth={1.8} aria-hidden="true" />
+                Puente Largo · Transv. 54 # 103B&#8209;50
+              </span>
+              <span className="marquee-sep" aria-hidden="true">
+                •
+              </span>
+              <span className="marquee-item">
+                <Clock size={16} strokeWidth={1.8} aria-hidden="true" />
+                Lun–Sáb 8AM–7:30PM · Dom y Festivos 8AM–6PM
+              </span>
+              <span className="marquee-sep" aria-hidden="true">
+                •
+              </span>
+              <span className="marquee-item">
+                <Croissant size={16} strokeWidth={1.8} aria-hidden="true" />
+                Horneo diario desde las 4:00&nbsp;a.&nbsp;m. · Mantequilla real
+              </span>
+              <span className="marquee-sep" aria-hidden="true">
+                •
+              </span>
+              <span className="marquee-item">
+                <Coffee size={16} strokeWidth={1.8} aria-hidden="true" />
+                Croissants dulces, salados, Millessant, galletas y café
+              </span>
+              <span className="marquee-sep" aria-hidden="true">
+                •
+              </span>
+              <span className="marquee-item">
+                <Gift size={16} strokeWidth={1.8} aria-hidden="true" />
+                Desayunos corporativos, brunch y eventos
+              </span>
+              <span className="marquee-sep" aria-hidden="true">
+                •
               </span>
             </div>
-          </div>
 
-          <div className="info-strip-cell">
-            <Truck size={18} strokeWidth={1.75} aria-hidden="true" />
-            <div>
-              <strong>Domicilio o tienda</strong>
-              <span>WhatsApp directo y Rappi ({STORE_INFO.rappiRating} ★)</span>
-            </div>
-          </div>
-
-          <div className="info-strip-cell">
-            <Croissant size={18} strokeWidth={1.75} aria-hidden="true" />
-            <div>
-              <strong>Desde {STORE_INFO.foundedYear}</strong>
-              <span>Mantequilla real · Horneo 4:00 a. m.</span>
+            <div className="marquee-group" aria-hidden="true">
+              <span className="marquee-item">
+                <Truck size={16} strokeWidth={1.8} aria-hidden="true" />
+                Domicilios en Bogotá y tienda física
+              </span>
+              <span className="marquee-sep">•</span>
+              <span className="marquee-item">
+                <MapPin size={16} strokeWidth={1.8} aria-hidden="true" />
+                Puente Largo · Transv. 54 # 103B&#8209;50
+              </span>
+              <span className="marquee-sep">•</span>
+              <span className="marquee-item">
+                <Clock size={16} strokeWidth={1.8} aria-hidden="true" />
+                Lun–Sáb 8AM–7:30PM · Dom y Festivos 8AM–6PM
+              </span>
+              <span className="marquee-sep">•</span>
+              <span className="marquee-item">
+                <Croissant size={16} strokeWidth={1.8} aria-hidden="true" />
+                Horneo diario desde las 4:00&nbsp;a.&nbsp;m. · Mantequilla real
+              </span>
+              <span className="marquee-sep">•</span>
+              <span className="marquee-item">
+                <Coffee size={16} strokeWidth={1.8} aria-hidden="true" />
+                Croissants dulces, salados, Millessant, galletas y café
+              </span>
+              <span className="marquee-sep">•</span>
+              <span className="marquee-item">
+                <Gift size={16} strokeWidth={1.8} aria-hidden="true" />
+                Desayunos corporativos, brunch y eventos
+              </span>
+              <span className="marquee-sep">•</span>
             </div>
           </div>
         </div>
-      </section>
+      </div>
 
       {/* E-COMMERCE CATALOG MENU (GROUPED + SEARCHABLE) */}
       <section id="menu" className="menu-section">
