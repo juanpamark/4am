@@ -35,6 +35,7 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
           strokeOpacity="0.45"
         />
         <g
+          transform="translate(7 1)"
           stroke="#FAF3E8"
           strokeWidth="5.2"
           strokeLinecap="round"
@@ -58,6 +59,7 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
       aria-label="4AM Croissanterie"
     >
       <g
+        transform="translate(17 0)"
         stroke="currentColor"
         strokeWidth={isHero ? 10.5 : 11}
         strokeLinecap="round"
