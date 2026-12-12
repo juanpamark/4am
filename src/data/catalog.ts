@@ -27,17 +27,22 @@ export interface Product {
   relatedSlugs: string[];
 }
 
-export interface CafeMenuItem {
+export interface CafeDrinkItem {
   name: string;
-  note?: string;
+  description: string;
   price: string;
 }
 
-export interface CafeMenuGroup {
-  id: string;
-  title: string;
-  footnote?: string;
-  items: CafeMenuItem[];
+export interface CafeDualTempItem {
+  name: string;
+  description: string;
+  hotPrice: string;
+  coldPrice?: string;
+}
+
+export interface CafeInfusionItem {
+  name: string;
+  notes: string;
 }
 
 export interface EventTier {
@@ -73,12 +78,28 @@ export const STORE_INFO = {
   rappiReviews: '578',
 } as const;
 
+export const CATEGORY_ORDER: ProductCategory[] = [
+  'croissant-dulce',
+  'croissant-salado',
+  'pasteleria',
+  'galletas',
+  'pan-banano',
+];
+
 export const CATEGORY_LABELS: Record<ProductCategory, string> = {
   'croissant-dulce': 'Croissants Dulces',
   'croissant-salado': 'Croissants Salados',
   pasteleria: 'Pastelería 4AM',
   galletas: 'Galletas y Alfajores',
   'pan-banano': 'Pan de Banano',
+};
+
+export const CATEGORY_DESCRIPTIONS: Record<ProductCategory, string> = {
+  'croissant-dulce': 'Masa laminada con mantequilla real, rellenos artesanales y formatos mini.',
+  'croissant-salado': 'Opciones horneadas con quesos colombianos, pesto, jamón serrano y brunch.',
+  pasteleria: 'Creaciones insignia de la casa en masa de croissant caramelizada y hojaldre.',
+  galletas: 'Horneadas a diario para la tarde y cajas de alfajores listas para regalar.',
+  'pan-banano': 'Moldes grandes enteros de banano maduro para compartir entre 8 y 10 porciones.',
 };
 
 export function formatCOP(amount: number): string {
@@ -147,7 +168,6 @@ export const ALL_CATALOG_PRODUCTS: Product[] = [
     category: 'croissant-dulce',
     price: 15500,
     image: '/images/products/croissant-de-nutella.jpg',
-    tag: 'Favorito',
     shortDescription:
       'Relleno y cubierto con crema de avellanas Nutella® y un toque de praliné crocante.',
     description:
@@ -168,12 +188,11 @@ export const ALL_CATALOG_PRODUCTS: Product[] = [
   {
     id: 'croissant-plain',
     slug: 'croissant-plain',
-    name: 'Plain',
+    name: 'Croissant Plain',
     subtitle: 'El origen de 4AM',
     category: 'croissant-dulce',
     price: 6000,
     image: '/images/products/croissant-plain.jpg',
-    tag: 'Clásico',
     shortDescription:
       'Croissant tradicional de mantequilla real, laminado a mano con fermentación lenta.',
     description:
@@ -194,7 +213,7 @@ export const ALL_CATALOG_PRODUCTS: Product[] = [
   {
     id: 'croissant-de-chocoalmendras',
     slug: 'croissant-de-chocoalmendras',
-    name: 'Croissant de ChocoAlmendras',
+    name: 'Croissant de Choco Almendras',
     subtitle: 'Almendra y ganache semiamargo',
     category: 'croissant-dulce',
     price: 15500,
@@ -269,7 +288,7 @@ export const ALL_CATALOG_PRODUCTS: Product[] = [
   {
     id: 'croissant-crema-de-vainilla',
     slug: 'croissant-crema-de-vainilla',
-    name: 'Crema de Vainilla',
+    name: 'Croissant Crema de Vainilla',
     subtitle: 'Clásico de pastelería francesa',
     category: 'croissant-dulce',
     price: 12000,
@@ -294,12 +313,11 @@ export const ALL_CATALOG_PRODUCTS: Product[] = [
   {
     id: 'croissant-mini-pecanas',
     slug: 'croissant-mini-pecanas',
-    name: 'Croissant mini de Pecanas',
+    name: 'Mini Croissant de Pecanas',
     subtitle: 'Formato mini · Pecanas caramelizadas',
     category: 'croissant-dulce',
     price: 8200,
     image: '/images/products/croissant-mini-pecanas.jpg',
-    tag: 'Mini',
     shortDescription:
       'Mini croissant relleno de crema de pecanas caramelizadas, chocolate semiamargo y pecanas.',
     description:
@@ -320,12 +338,11 @@ export const ALL_CATALOG_PRODUCTS: Product[] = [
   {
     id: 'mini-croissant-frambuesa',
     slug: 'mini-croissant-frambuesa',
-    name: 'Mini croissant de frambuesa',
+    name: 'Mini Croissant de Frambuesa',
     subtitle: 'Formato mini · Frambuesa y almendra',
     category: 'croissant-dulce',
     price: 9000,
     image: '/images/products/mini-croissant-frambuesa.jpg',
-    tag: 'Mini',
     shortDescription:
       'Mini croissant horneado con frambuesa, almendras laminadas y lluvia de azúcar.',
     description:
@@ -353,7 +370,7 @@ export const ALL_CATALOG_PRODUCTS: Product[] = [
     category: 'croissant-salado',
     price: 16000,
     image: '/images/products/croissant-pesto-mozzarella-bufala.jpg',
-    tag: 'Salado favorito',
+    tag: 'Favorito',
     shortDescription:
       'Croissant de mantequilla relleno de pesto fresco de albahaca y mozzarella de búfala.',
     description:
@@ -379,7 +396,6 @@ export const ALL_CATALOG_PRODUCTS: Product[] = [
     category: 'croissant-salado',
     price: 18000,
     image: '/images/products/croissant-jamon-serrano-tumaca.jpg',
-    tag: 'Salado',
     shortDescription:
       'Jamón serrano curado y picadilla fresca de tomate con aceite de oliva, ajo y sal.',
     description:
@@ -400,12 +416,11 @@ export const ALL_CATALOG_PRODUCTS: Product[] = [
   {
     id: 'croissant-pechuga-de-pavo',
     slug: 'croissant-pechuga-de-pavo',
-    name: 'Croissant de pechuga de pavo',
+    name: 'Croissant de Pechuga de Pavo',
     subtitle: 'Sándwich de brunch en croissant',
     category: 'croissant-salado',
     price: 34000,
     image: '/images/products/croissant-pechuga-de-pavo.jpg',
-    tag: 'Brunch',
     shortDescription:
       'Pechuga fresca de pavo, queso holandés, mermelada de frutos rojos, rúgula y aguacate.',
     description:
@@ -426,12 +441,11 @@ export const ALL_CATALOG_PRODUCTS: Product[] = [
   {
     id: 'tartine-de-aguacate',
     slug: 'tartine-de-aguacate',
-    name: 'Tartine de aguacate',
+    name: 'Tartine de Aguacate',
     subtitle: 'Croissant abierto de brunch',
     category: 'croissant-salado',
     price: 26000,
     image: '/images/products/tartine-de-aguacate.jpg',
-    tag: 'Brunch',
     shortDescription:
       'Croissant abierto tostado con aguacate fresco, rúgula, tomate cherry y mozzarella.',
     description:
@@ -441,7 +455,7 @@ export const ALL_CATALOG_PRODUCTS: Product[] = [
       filling: 'Aguacate fresco, rúgula, tomate cherry y mozzarella',
       texture: 'Base crujiente de mantequilla y topping cremoso fresco',
       servingTip:
-        'Ideal para empezar la mañana con un americano o latte frío. Consúmelo fresco appena llegue tu pedido.',
+        'Ideal para empezar la mañana con un americano o latte frío. Consúmelo fresco apenas llegue tu pedido.',
     },
     relatedSlugs: [
       'croissant-pechuga-de-pavo',
@@ -505,11 +519,11 @@ export const ALL_CATALOG_PRODUCTS: Product[] = [
     id: 'crookie',
     slug: 'crookie',
     name: 'Crookie',
-    subtitle: 'Croissant + Galleta de 3 chocolates',
+    subtitle: 'Croissant y galleta de tres chocolates',
     category: 'pasteleria',
     price: 15500,
     image: '/images/products/crookie.jpg',
-    tag: 'Imperdible',
+    tag: 'Más pedido',
     shortDescription:
       'Croissant artesanal horneado con masa de galleta de tres chocolates y toque de sal.',
     description:
@@ -521,11 +535,7 @@ export const ALL_CATALOG_PRODUCTS: Product[] = [
       servingTip:
         'Caliéntalo 2 a 3 minutos en horno o airfryer a 160 °C para que los tres chocolates vuelvan a derretirse.',
     },
-    relatedSlugs: [
-      'galleta-4pm',
-      'croissant-de-nutella',
-      'millessant',
-    ],
+    relatedSlugs: ['galleta-4pm', 'croissant-de-nutella', 'millessant'],
   },
   {
     id: 'millessant',
@@ -632,7 +642,7 @@ export const ALL_CATALOG_PRODUCTS: Product[] = [
   {
     id: 'coca-de-guayaba',
     slug: 'coca-de-guayaba',
-    name: 'Coca de guayaba',
+    name: 'Coca de Guayaba',
     subtitle: 'Ricotta y mermelada de guayaba',
     category: 'pasteleria',
     price: 13000,
@@ -689,7 +699,6 @@ export const ALL_CATALOG_PRODUCTS: Product[] = [
     category: 'galletas',
     price: 11500,
     image: '/images/products/galleta-4pm.jpg',
-    tag: 'Favorita de tarde',
     shortDescription:
       'Galleta gruesa artesanal con tres porcentajes de chocolate y nueces de nogal tostadas.',
     description:
@@ -706,12 +715,11 @@ export const ALL_CATALOG_PRODUCTS: Product[] = [
   {
     id: 'galleta-de-pistacho',
     slug: 'galleta-de-pistacho',
-    name: 'Galleta de pistacho',
+    name: 'Galleta de Pistacho',
     subtitle: 'Pistacho, chocolate blanco y pecanas',
     category: 'galletas',
     price: 14500,
     image: '/images/products/galleta-de-pistacho.jpg',
-    tag: 'Especial',
     shortDescription:
       'Galleta polvorosa artesanal de pistacho con chocolate blanco, pecanas y glaseado.',
     description:
@@ -746,14 +754,14 @@ export const ALL_CATALOG_PRODUCTS: Product[] = [
       filling: 'Tres porcentajes de chocolate y escamas de sal marina',
       texture: 'Bordes bien crujientes y centro suave',
       servingTip:
-        'Perfecta para acompañar cualquier café de la casa o para sumar varias a tu bolsa de pedido.',
+        'Perfecta para acompañar cualquier café de la casa o para sumar varias a tu carrito.',
     },
     relatedSlugs: ['galleta-4pm', 'galleta-de-avena', 'crookie'],
   },
   {
     id: 'galleta-de-avena',
     slug: 'galleta-de-avena',
-    name: 'Galleta de avena',
+    name: 'Galleta de Avena',
     subtitle: 'Clásica y crujiente',
     category: 'galletas',
     price: 4500,
@@ -801,12 +809,11 @@ export const ALL_CATALOG_PRODUCTS: Product[] = [
   {
     id: 'pan-de-banano-chocolate-semi-amargo',
     slug: 'pan-de-banano-chocolate-semi-amargo',
-    name: 'Pan de Banano con Chunks de Chocolate Semi Amargo',
-    subtitle: 'Presentación GRANDE para compartir',
+    name: 'Pan de Banano con Chocolate Semiamargo',
+    subtitle: 'Presentación grande · Con chunks de chocolate',
     category: 'pan-banano',
     price: 55000,
     image: '/images/products/pan-de-banano-chocolate-semi-amargo.jpg',
-    tag: 'Grande',
     shortDescription:
       'Torta artesanal grande de banano maduro rellena de chunks de chocolate semiamargo.',
     description:
@@ -828,11 +835,10 @@ export const ALL_CATALOG_PRODUCTS: Product[] = [
     id: 'pan-de-banano-frutos-rojos',
     slug: 'pan-de-banano-frutos-rojos',
     name: 'Pan de Banano y Frutos Rojos',
-    subtitle: 'Presentación GRANDE para compartir',
+    subtitle: 'Presentación grande para compartir',
     category: 'pan-banano',
     price: 55000,
     image: '/images/products/pan-de-banano-frutos-rojos.jpg',
-    tag: 'Grande',
     shortDescription:
       'Torta artesanal grande de banano maduro rellena de frutos rojos y cubierta con avena.',
     description:
@@ -852,7 +858,7 @@ export const ALL_CATALOG_PRODUCTS: Product[] = [
   },
 ];
 
-export const PRODUCTS_BY_CATEGORY = {
+export const PRODUCTS_BY_CATEGORY: Record<ProductCategory, Product[]> = {
   'croissant-dulce': ALL_CATALOG_PRODUCTS.filter((p) => p.category === 'croissant-dulce'),
   'croissant-salado': ALL_CATALOG_PRODUCTS.filter((p) => p.category === 'croissant-salado'),
   pasteleria: ALL_CATALOG_PRODUCTS.filter((p) => p.category === 'pasteleria'),
@@ -868,48 +874,148 @@ export function getProductById(id: string): Product | undefined {
   return ALL_CATALOG_PRODUCTS.find((p) => p.id === id);
 }
 
-export const CAFE_MENU: CafeMenuGroup[] = [
+// ── CAFETERÍA EN TIENDA (Estructura fiel a la carta oficial de 4AM en Instagram) ──
+export const CAFE_HOT_COFFEE: CafeDrinkItem[] = [
   {
-    id: 'cafe-caliente',
-    title: 'Bebidas con café',
-    footnote: 'Adición leche de almendras +$4.500 · Shot de espresso +$3.000',
-    items: [
-      { name: 'Espresso', price: '$6.000' },
-      { name: 'Macchiato', price: '$7.000' },
-      { name: 'Americano', price: '$7.000' },
-      { name: 'Prensa Francesa', note: 'Individual / Para 2', price: '$7.000 / $12.000' },
-      { name: 'Latte', price: '$9.000' },
-      { name: 'Cappuccino', price: '$9.000' },
-      { name: 'Mocaccino', price: '$10.000' },
-    ],
+    name: 'Espresso',
+    description: 'Concentrado de café puro y aromático.',
+    price: '$6.000',
   },
   {
-    id: 'sin-cafe',
-    title: 'Calientes sin café e infusiones',
-    footnote: 'Infusiones: Serenité, Amour Rouge, Earl Grey · Aromáticas: Primavera, Otoño, Verano, Invierno',
-    items: [
-      { name: 'Infusiones y aromáticas', price: '$8.000' },
-      { name: 'Chocolate caliente', price: '$8.000' },
-      { name: 'Milo caliente', price: '$8.000' },
-      { name: 'Chai Latte Masala / Golden', price: '$9.000' },
-      { name: 'Matcha Latte', price: '$11.000' },
-    ],
+    name: 'Macchiato',
+    description: 'Espresso con un toque de espuma de leche.',
+    price: '$7.000',
   },
   {
-    id: 'frias',
-    title: 'Bebidas frías',
-    footnote: 'Adición zumo de limón +$2.000',
-    items: [
-      { name: 'Coca-Cola Original / Zero', price: '$4.500' },
-      { name: 'Agua natural o con gas', price: '$5.000' },
-      { name: 'Americano frío', price: '$8.000' },
-      { name: 'Milo frío', price: '$9.000' },
-      { name: 'Latte frío / Chai frío', price: '$10.000' },
-      { name: 'Mocaccino frío', price: '$11.000' },
-      { name: 'Matcha Latte frío', price: '$12.000' },
-      { name: 'Batido o Soda de frutos rojos', price: '$13.000' },
-    ],
+    name: 'Americano',
+    description: 'Café diluido en agua caliente, suave y clásico.',
+    price: '$7.000',
   },
+  {
+    name: 'Latte',
+    description: 'Mezcla cremosa de espresso y leche vaporizada.',
+    price: '$9.000',
+  },
+  {
+    name: 'Cappuccino',
+    description: 'Mezcla de espresso con leche espumosa y cremosa.',
+    price: '$9.000',
+  },
+  {
+    name: 'Mocaccino',
+    description: 'Combinación de café, leche y chocolate.',
+    price: '$10.000',
+  },
+  {
+    name: 'Prensa Francesa',
+    description: 'Café preparado al estilo francés, intenso y auténtico.',
+    price: 'X1 $7.000 · X2 $12.000',
+  },
+];
+
+export const CAFE_COLD_COFFEE: CafeDrinkItem[] = [
+  {
+    name: 'Americano Frío',
+    description: 'Café americano servido con hielo.',
+    price: '$8.000',
+  },
+  {
+    name: 'Latte Frío',
+    description: 'Café latte en versión refrescante.',
+    price: '$10.000',
+  },
+  {
+    name: 'Mocaccino Frío',
+    description: 'Café con chocolate y leche servido frío.',
+    price: '$11.000',
+  },
+];
+
+export const CAFE_SPECIALTY_DUAL: CafeDualTempItem[] = [
+  {
+    name: 'Chai Latte Masala',
+    description: 'Té chai con especias, leche y un toque dulce.',
+    hotPrice: '$9.000',
+    coldPrice: '$10.000',
+  },
+  {
+    name: 'Chai Latte Golden',
+    description: 'Té chai con cúrcuma, leche y un toque dulce.',
+    hotPrice: '$9.000',
+    coldPrice: '$10.000',
+  },
+  {
+    name: 'Matcha Latte',
+    description: 'Té verde matcha con leche espumosa.',
+    hotPrice: '$11.000',
+    coldPrice: '$12.000',
+  },
+  {
+    name: 'Chocolate',
+    description: 'Cacao con leche espumosa y cremosa.',
+    hotPrice: '$8.000',
+  },
+  {
+    name: 'Milo',
+    description: 'La clásica bebida achocolatada en versión caliente o helada.',
+    hotPrice: '$8.000',
+    coldPrice: '$9.000',
+  },
+];
+
+export const CAFE_INFUSIONS_PRICE = '$8.000';
+
+export const CAFE_INFUSIONS: CafeInfusionItem[] = [
+  {
+    name: 'Serenité',
+    notes: 'Flores de tilo, manzanilla, lavanda y limonaria. Sin teína · Floral y relajante.',
+  },
+  {
+    name: 'Amour Rouge',
+    notes: 'Hoja de rooibos y frutas tropicales. Sin teína · Refrescante, dulce y cítrica.',
+  },
+  {
+    name: 'Earl Grey',
+    notes: 'Té negro con flores y bergamota. Con teína · Cítrico y aromático.',
+  },
+];
+
+export const CAFE_AROMATICAS: CafeInfusionItem[] = [
+  {
+    name: 'Primavera',
+    notes: 'Notas frescas y herbales con maracuyá, uchuva, manzana, dátiles y albahaca.',
+  },
+  {
+    name: 'Otoño',
+    notes: 'Frutal y aromática con fresa, uchuva, piña, dátiles y hierbabuena.',
+  },
+  {
+    name: 'Verano',
+    notes: 'Tropical y especiada con lulo, piña, mango, dátiles y cardamomo.',
+  },
+  {
+    name: 'Invierno',
+    notes: 'Dulce y cálida de mora, fresa, naranja, dátiles y flor de jamaica.',
+  },
+];
+
+export const CAFE_REFRESHERS: CafeDrinkItem[] = [
+  {
+    name: 'Batido de Frutos Rojos',
+    description: 'Batido con yogurt griego, frutos rojos y banano. Sin azúcar añadida.',
+    price: '$13.000',
+  },
+  {
+    name: 'Soda de Frutos Rojos',
+    description: 'Bebida burbujeante con el toque dulce y ácido de los frutos rojos.',
+    price: '$13.000',
+  },
+];
+
+export const CAFE_BOTTLED: Array<{ name: string; price: string }> = [
+  { name: 'Agua / Agua con gas', price: '$5.000' },
+  { name: 'Coca-Cola (Original / Zero)', price: '$4.500' },
+  { name: 'Adición zumo de limón', price: '$2.000' },
 ];
 
 export const EVENT_TIERS: EventTier[] = [
@@ -1111,12 +1217,12 @@ export const FAQS: FaqItem[] = [
   {
     question: '¿Puedo pedir a domicilio directo por WhatsApp o recoger en tienda?',
     answer:
-      'Sí. Puedes armar tu bolsa aquí en la web y elegir entre envío a domicilio en Bogotá o recoger tu pedido directamente en nuestra tienda de Puente Largo. Al enviar el pedido abrimos tu resumen listo en WhatsApp (+57 318 545 5487). También nos encuentras en Rappi.',
+      'Sí. Puedes armar tu carrito aquí en la web y elegir entre envío a domicilio en Bogotá o recoger tu pedido directamente en nuestra tienda de Puente Largo. Al enviar el pedido abrimos tu resumen listo en WhatsApp (+57 318 545 5487). También nos encuentras en Rappi.',
   },
   {
     question: '¿Cómo recalentar mis croissants en casa para que queden crujientes?',
     answer:
-      'Si tu croissant es Plain, de Almendras, ChocoAlmendras o Salado (como Pesto o Queso Paipa), caliéntalo 3 minutos en horno o airfryer a 160 °C. Evita el microondas en los hojaldres para no perder lo crujiente de las capas. Los rellenos de crema fría (Vainilla, Galleta, Pistacho o Millessant) se disfrutan mejor tal cual, a temperatura ambiente.',
+      'Si tu croissant es Plain, de Almendras, Choco Almendras o Salado (como Pesto o Queso Paipa), caliéntalo 3 minutos en horno o airfryer a 160 °C. Evita el microondas en los hojaldres para no perder lo crujiente de las capas. Los rellenos de crema fría (Vainilla, Galleta, Pistacho o Millessant) se disfrutan mejor tal cual, a temperatura ambiente.',
   },
   {
     question: '¿Tienen pedidos para eventos, desayunos de oficina o Pan de Jamón de temporada?',

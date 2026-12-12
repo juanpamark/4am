@@ -5,7 +5,7 @@ import {
   MessageCircle,
   Minus,
   Plus,
-  ShoppingBag,
+  ShoppingCart,
   Store,
   Trash2,
   Truck,
@@ -136,7 +136,7 @@ export const OrderDrawer: React.FC = () => {
       <div className="cart-sheet">
         <div className="drawer-header">
           <div>
-            <h2 id="cart-dialog-title">Tu bolsa de pedido</h2>
+            <h2 id="cart-dialog-title">Tu carrito</h2>
             <p className="drawer-subtitle">
               Domicilio en Bogotá o tienda Puente Largo ·{' '}
               <span className="num" style={{ whiteSpace: 'nowrap' }}>
@@ -148,7 +148,7 @@ export const OrderDrawer: React.FC = () => {
             type="button"
             className="drawer-close"
             onClick={closeDrawer}
-            aria-label="Cerrar bolsa de pedido"
+            aria-label="Cerrar carrito"
           >
             <X size={20} aria-hidden="true" />
           </button>
@@ -157,11 +157,11 @@ export const OrderDrawer: React.FC = () => {
         <div className="drawer-body">
           {cart.length === 0 ? (
             <div className="drawer-empty">
-              <ShoppingBag size={36} strokeWidth={1.6} aria-hidden="true" />
-              <h3>Tu bolsa está vacía</h3>
+              <ShoppingCart size={34} strokeWidth={1.6} aria-hidden="true" />
+              <h3>Tu carrito está vacío</h3>
               <p>
-                Arma tu pedido con nuestros croissants dulces, salados, Millessant, galletas o
-                pan de banano y envíalo directo por WhatsApp.
+                Elige entre nuestros croissants dulces, salados, Millessant, galletas o pan de
+                banano y envía tu pedido directo por WhatsApp.
               </p>
               <div className="drawer-suggestions">
                 <span>Los más pedidos de la mañana:</span>

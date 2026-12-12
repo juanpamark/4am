@@ -4,16 +4,19 @@ import {
   ArrowDown,
   ArrowRight,
   Clock,
-  Coffee,
-  Gift,
+  Croissant,
   MapPin,
-  Sparkles,
+  Search,
   Truck,
+  X,
 } from 'lucide-react';
 import { BrandMark } from '../components/BrandMark';
 import { ProductCard } from '../components/ProductCard';
 import {
   ALL_CATALOG_PRODUCTS,
+  CATEGORY_DESCRIPTIONS,
+  CATEGORY_LABELS,
+  CATEGORY_ORDER,
   PRODUCTS_BY_CATEGORY,
   STORE_INFO,
   type ProductCategory,
@@ -22,14 +25,34 @@ import { useStore } from '../context/store';
 
 type MenuFilter = 'all' | ProductCategory;
 
+function normalizeSearch(value: string): string {
+  return value
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim();
+}
+
 export const HomePage: React.FC = () => {
   const [filter, setFilter] = useState<MenuFilter>('all');
+  const [searchQuery, setSearchQuery] = useState('');
   const { openDrawer, totalUnits } = useStore();
 
+  const normalizedQuery = normalizeSearch(searchQuery);
+
   const filteredProducts = useMemo(() => {
-    if (filter === 'all') return ALL_CATALOG_PRODUCTS;
-    return PRODUCTS_BY_CATEGORY[filter];
-  }, [filter]);
+    const base =
+      filter === 'all' ? ALL_CATALOG_PRODUCTS : PRODUCTS_BY_CATEGORY[filter];
+    if (!normalizedQuery) return base;
+    return base.filter((product) => {
+      const haystack = normalizeSearch(
+        `${product.name} ${product.subtitle} ${product.shortDescription} ${CATEGORY_LABELS[product.category]}`
+      );
+      return haystack.includes(normalizedQuery);
+    });
+  }, [filter, normalizedQuery]);
+
+  const showGroupedAll = filter === 'all' && !normalizedQuery;
 
   const scrollToMenu = (targetFilter?: MenuFilter) => {
     if (targetFilter) setFilter(targetFilter);
@@ -55,13 +78,15 @@ export const HomePage: React.FC = () => {
 
         <div className="container hero-editorial-content">
           <h1 className="hero-brand-heading">
-            <span className="sr-only">4AM Croissanterie — La primera Croissanterie artesanal de Bogotá</span>
+            <span className="sr-only">
+              4AM Croissanterie — La primera croissanterie artesanal de Bogotá
+            </span>
             <BrandMark variant="hero" />
           </h1>
 
           <p className="hero-tagline">
-            La primera Croissanterie artesanal de Bogotá. Mantequilla real y horneo diario desde
-            las 4:00 a. m. en Puente Largo.
+            La primera croissanterie artesanal de Bogotá. Mantequilla real y horneo diario desde
+            las 4:00&nbsp;a.&nbsp;m.
           </p>
 
           <div className="hero-cta-group">
@@ -80,96 +105,50 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* INFORMATIVE LOOPING MARQUEE RIBBON */}
-      <div
-        className="marquee-ribbon"
-        role="region"
-        aria-label="Información de tienda, horarios y domicilios"
+      {/* STATIC EDITORIAL INFO BAR (4 COLUMNS DESKTOP / 2x2 MOBILE) */}
+      <section
+        className="info-strip-bar"
+        aria-label="Datos clave de ubicación, horarios y pedidos"
       >
-        <div className="marquee-viewport">
-          <div className="marquee-track">
-            <div className="marquee-group">
-              <span className="marquee-item">
-                <MapPin size={16} aria-hidden="true" />
-                Puente Largo, Bogotá · {STORE_INFO.address}
-              </span>
-              <span className="marquee-sep" aria-hidden="true">
-                ·
-              </span>
-              <span className="marquee-item">
-                <Clock size={16} aria-hidden="true" />
-                Lun–Sáb {STORE_INFO.weekdayHours} · Dom y Festivos {STORE_INFO.weekendHours}
-              </span>
-              <span className="marquee-sep" aria-hidden="true">
-                ·
-              </span>
-              <span className="marquee-item">
-                <Truck size={16} aria-hidden="true" />
-                Domicilios directos por WhatsApp y Rappi ({STORE_INFO.rappiRating} ★)
-              </span>
-              <span className="marquee-sep" aria-hidden="true">
-                ·
-              </span>
-              <span className="marquee-item">
-                <Coffee size={16} aria-hidden="true" />
-                Croissants dulces, salados, Millessant, Crookie, Galletas y Café
-              </span>
-              <span className="marquee-sep" aria-hidden="true">
-                ·
-              </span>
-              <span className="marquee-item">
-                <Sparkles size={16} aria-hidden="true" />
-                Primera Croissanterie de Bogotá desde {STORE_INFO.foundedYear}
-              </span>
-              <span className="marquee-sep" aria-hidden="true">
-                ·
-              </span>
-              <span className="marquee-item">
-                <Gift size={16} aria-hidden="true" />
-                Desayunos corporativos, brunch y eventos a la medida
-              </span>
-              <span className="marquee-sep" aria-hidden="true">
-                ·
+        <div className="container info-strip-grid">
+          <div className="info-strip-cell">
+            <MapPin size={18} strokeWidth={1.75} aria-hidden="true" />
+            <div>
+              <strong>Puente Largo, Bogotá</strong>
+              <span>Transv. 54 # 103B&#8209;50</span>
+            </div>
+          </div>
+
+          <div className="info-strip-cell">
+            <Clock size={18} strokeWidth={1.75} aria-hidden="true" />
+            <div>
+              <strong>Abiertos todos los días</strong>
+              <span>
+                Lun–Sáb 8AM–7:30PM ·{' '}
+                <span style={{ whiteSpace: 'nowrap' }}>Dom 8AM–6PM</span>
               </span>
             </div>
+          </div>
 
-            <div className="marquee-group" aria-hidden="true">
-              <span className="marquee-item">
-                <MapPin size={16} aria-hidden="true" />
-                Puente Largo, Bogotá · {STORE_INFO.address}
-              </span>
-              <span className="marquee-sep">·</span>
-              <span className="marquee-item">
-                <Clock size={16} aria-hidden="true" />
-                Lun–Sáb {STORE_INFO.weekdayHours} · Dom y Festivos {STORE_INFO.weekendHours}
-              </span>
-              <span className="marquee-sep">·</span>
-              <span className="marquee-item">
-                <Truck size={16} aria-hidden="true" />
-                Domicilios directos por WhatsApp y Rappi ({STORE_INFO.rappiRating} ★)
-              </span>
-              <span className="marquee-sep">·</span>
-              <span className="marquee-item">
-                <Coffee size={16} aria-hidden="true" />
-                Croissants dulces, salados, Millessant, Crookie, Galletas y Café
-              </span>
-              <span className="marquee-sep">·</span>
-              <span className="marquee-item">
-                <Sparkles size={16} aria-hidden="true" />
-                Primera Croissanterie de Bogotá desde {STORE_INFO.foundedYear}
-              </span>
-              <span className="marquee-sep">·</span>
-              <span className="marquee-item">
-                <Gift size={16} aria-hidden="true" />
-                Desayunos corporativos, brunch y eventos a la medida
-              </span>
-              <span className="marquee-sep">·</span>
+          <div className="info-strip-cell">
+            <Truck size={18} strokeWidth={1.75} aria-hidden="true" />
+            <div>
+              <strong>Domicilio o tienda</strong>
+              <span>WhatsApp directo y Rappi ({STORE_INFO.rappiRating} ★)</span>
+            </div>
+          </div>
+
+          <div className="info-strip-cell">
+            <Croissant size={18} strokeWidth={1.75} aria-hidden="true" />
+            <div>
+              <strong>Desde {STORE_INFO.foundedYear}</strong>
+              <span>Mantequilla real · Horneo 4:00 a. m.</span>
             </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* E-COMMERCE CATALOG MENU */}
+      {/* E-COMMERCE CATALOG MENU (GROUPED + SEARCHABLE) */}
       <section id="menu" className="menu-section">
         <div className="container">
           <div className="menu-header">
@@ -180,86 +159,129 @@ export const HomePage: React.FC = () => {
               </p>
             </div>
 
-            <div className="menu-status-chip">
-              {totalUnits === 0 ? (
-                <span>Catálogo directo · Domicilio en Bogotá o recoge en Puente Largo</span>
-              ) : (
-                <button type="button" onClick={openDrawer} className="is-ready">
-                  Llevas {totalUnits} {totalUnits === 1 ? 'producto' : 'productos'} · Completar
-                  por WhatsApp →
+            {totalUnits > 0 && (
+              <div className="menu-status-chip">
+                <button type="button" onClick={openDrawer}>
+                  Ver carrito ({totalUnits}) · Pedir por WhatsApp →
                 </button>
-              )}
-            </div>
+              </div>
+            )}
           </div>
 
           <div className="menu-filter-sticky">
-            <div
-              className="filter-scroll"
-              role="tablist"
-              aria-label="Filtrar menú por categoría"
-            >
-              <button
-                type="button"
-                role="tab"
-                aria-selected={filter === 'all'}
-                className={`filter-pill ${filter === 'all' ? 'is-active' : ''}`}
-                onClick={() => setFilter('all')}
+            <div className="menu-controls-row">
+              <div
+                className="filter-scroll"
+                role="tablist"
+                aria-label="Filtrar menú por categoría"
               >
-                Todo ({ALL_CATALOG_PRODUCTS.length})
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={filter === 'croissant-dulce'}
-                className={`filter-pill ${filter === 'croissant-dulce' ? 'is-active' : ''}`}
-                onClick={() => setFilter('croissant-dulce')}
-              >
-                Croissants Dulces ({PRODUCTS_BY_CATEGORY['croissant-dulce'].length})
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={filter === 'croissant-salado'}
-                className={`filter-pill ${filter === 'croissant-salado' ? 'is-active' : ''}`}
-                onClick={() => setFilter('croissant-salado')}
-              >
-                Croissants Salados ({PRODUCTS_BY_CATEGORY['croissant-salado'].length})
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={filter === 'pasteleria'}
-                className={`filter-pill ${filter === 'pasteleria' ? 'is-active' : ''}`}
-                onClick={() => setFilter('pasteleria')}
-              >
-                Pastelería 4AM ({PRODUCTS_BY_CATEGORY.pasteleria.length})
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={filter === 'galletas'}
-                className={`filter-pill ${filter === 'galletas' ? 'is-active' : ''}`}
-                onClick={() => setFilter('galletas')}
-              >
-                Galletas y Alfajores ({PRODUCTS_BY_CATEGORY.galletas.length})
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={filter === 'pan-banano'}
-                className={`filter-pill ${filter === 'pan-banano' ? 'is-active' : ''}`}
-                onClick={() => setFilter('pan-banano')}
-              >
-                Pan de Banano ({PRODUCTS_BY_CATEGORY['pan-banano'].length})
-              </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={filter === 'all'}
+                  className={`filter-pill ${filter === 'all' ? 'is-active' : ''}`}
+                  onClick={() => setFilter('all')}
+                >
+                  Todo ({ALL_CATALOG_PRODUCTS.length})
+                </button>
+                {CATEGORY_ORDER.map((category) => (
+                  <button
+                    key={category}
+                    type="button"
+                    role="tab"
+                    aria-selected={filter === category}
+                    className={`filter-pill ${filter === category ? 'is-active' : ''}`}
+                    onClick={() => setFilter(category)}
+                  >
+                    {CATEGORY_LABELS[category]} ({PRODUCTS_BY_CATEGORY[category].length})
+                  </button>
+                ))}
+              </div>
+
+              <div className="menu-search-field">
+                <Search size={16} aria-hidden="true" />
+                <input
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Buscar en el menú..."
+                  aria-label="Buscar producto en el menú"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    className="menu-search-clear"
+                    onClick={() => setSearchQuery('')}
+                    aria-label="Limpiar búsqueda"
+                  >
+                    <X size={15} aria-hidden="true" />
+                  </button>
+                )}
+              </div>
             </div>
           </div>
 
-          <div className="menu-grid">
-            {filteredProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
+          {showGroupedAll ? (
+            <div className="menu-grouped-stack">
+              {CATEGORY_ORDER.map((category) => {
+                const items = PRODUCTS_BY_CATEGORY[category];
+                return (
+                  <section
+                    key={category}
+                    className="menu-category-group"
+                    aria-labelledby={`cat-heading-${category}`}
+                  >
+                    <header className="menu-group-header">
+                      <div>
+                        <h3 id={`cat-heading-${category}`}>{CATEGORY_LABELS[category]}</h3>
+                        <p>{CATEGORY_DESCRIPTIONS[category]}</p>
+                      </div>
+                      <span className="menu-group-count num">
+                        {items.length} {items.length === 1 ? 'producto' : 'productos'}
+                      </span>
+                    </header>
+
+                    <div className="menu-grid">
+                      {items.map((product) => (
+                        <ProductCard key={product.id} product={product} />
+                      ))}
+                    </div>
+                  </section>
+                );
+              })}
+            </div>
+          ) : filteredProducts.length > 0 ? (
+            <>
+              {normalizedQuery && (
+                <p className="menu-search-status">
+                  Mostrando <strong className="num">{filteredProducts.length}</strong>{' '}
+                  {filteredProducts.length === 1 ? 'resultado' : 'resultados'} para «
+                  {searchQuery.trim()}»
+                </p>
+              )}
+              <div className="menu-grid">
+                {filteredProducts.map((product) => (
+                  <ProductCard key={product.id} product={product} />
+                ))}
+              </div>
+            </>
+          ) : (
+            <div className="menu-empty-search">
+              <p>
+                No encontramos productos con «<strong>{searchQuery.trim()}</strong>».
+              </p>
+              <button
+                type="button"
+                className="btn btn-outline-sm"
+                onClick={() => {
+                  setSearchQuery('');
+                  setFilter('all');
+                }}
+              >
+                Ver todo el menú
+              </button>
+            </div>
+          )}
         </div>
       </section>
 

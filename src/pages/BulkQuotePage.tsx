@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Gift, MessageCircle, Sparkles } from 'lucide-react';
+import { Gift, MessageCircle } from 'lucide-react';
 import {
   DISPLAY_PHONE,
   EVENT_PRODUCT_LINES,
@@ -315,7 +315,7 @@ export const BulkQuotePage: React.FC = () => {
                       }`}
                       onClick={() => updateQuote({ selectionMode: 'surtido' })}
                     >
-                      <Sparkles size={14} aria-hidden="true" /> Surtido recomendado 4AM
+                      Surtido recomendado 4AM
                     </button>
                     <button
                       type="button"

@@ -6,7 +6,7 @@ import {
   Flame,
   Minus,
   Plus,
-  ShoppingBag,
+  ShoppingCart,
   Store,
 } from 'lucide-react';
 import { ProductCard } from '../components/ProductCard';
@@ -98,7 +98,7 @@ const ProductDetailContent: React.FC<ProductDetailContentProps> = ({ product }) 
           <div className="pdp-price-row">
             <span className="price-pill price-pill-lg num">{formatCOP(product.price)}</span>
             <span className="pdp-unit-note">
-              Precio directo de catálogo · Domicilio o tienda Puente Largo
+              Disponible para domicilio o recogida en tienda
             </span>
           </div>
 
@@ -128,11 +128,11 @@ const ProductDetailContent: React.FC<ProductDetailContentProps> = ({ product }) 
               {addedFeedback ? (
                 <>
                   <Check size={18} aria-hidden="true" />
-                  Agregado a tu bolsa
+                  Agregado al carrito
                 </>
               ) : (
                 <>
-                  <ShoppingBag size={18} aria-hidden="true" />
+                  <ShoppingCart size={18} aria-hidden="true" />
                   Agregar · <span className="num">{formatCOP(lineTotal)}</span>
                 </>
               )}
@@ -141,7 +141,7 @@ const ProductDetailContent: React.FC<ProductDetailContentProps> = ({ product }) 
 
           {totalUnits > 0 && (
             <button type="button" className="pdp-open-bag-link" onClick={openDrawer}>
-              Ver mi bolsa y enviar pedido por WhatsApp →
+              Ver mi carrito y enviar pedido por WhatsApp →
             </button>
           )}
 

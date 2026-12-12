@@ -1,19 +1,23 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  Clock,
   Coffee,
   ExternalLink,
-  Flame,
   MapPin,
   MessageCircle,
-  ShoppingBag,
+  ShoppingCart,
   Star,
-  Truck,
 } from 'lucide-react';
 import { BrandMark } from '../components/BrandMark';
 import {
-  CAFE_MENU,
+  CAFE_AROMATICAS,
+  CAFE_BOTTLED,
+  CAFE_COLD_COFFEE,
+  CAFE_HOT_COFFEE,
+  CAFE_INFUSIONS,
+  CAFE_INFUSIONS_PRICE,
+  CAFE_REFRESHERS,
+  CAFE_SPECIALTY_DUAL,
   DISPLAY_PHONE,
   FAQS,
   INSTAGRAM_HANDLE,
@@ -25,8 +29,34 @@ import {
 } from '../data/catalog';
 import { useStore } from '../context/store';
 
+type CafeTab = 'cafe' | 'specialty' | 'infusions' | 'refreshers';
+
+const ORDER_STEPS = [
+  {
+    number: '01',
+    title: 'Arma tu carrito',
+    text: 'Elige entre las 30 referencias del catálogo directo: croissants dulces, salados, Millessant, Crookie, galletas o pan de banano.',
+  },
+  {
+    number: '02',
+    title: 'Domicilio o tienda',
+    text: 'Selecciona envío a domicilio en Bogotá o pasar a recoger tu pedido directamente en nuestra sede de Puente Largo.',
+  },
+  {
+    number: '03',
+    title: 'Confirmación ágil',
+    text: `Enviamos tu resumen listo por WhatsApp al ${DISPLAY_PHONE} para confirmar disponibilidad y el valor del envío.`,
+  },
+  {
+    number: '04',
+    title: 'Punto crujiente',
+    text: 'Para revivir un croissant clásico o salado en casa, dale 3 minutos en horno o airfryer a 160 °C antes de servir.',
+  },
+];
+
 export const StorePage: React.FC = () => {
   const { openDrawer } = useStore();
+  const [cafeTab, setCafeTab] = useState<CafeTab>('cafe');
 
   return (
     <div className="inner-page">
@@ -44,8 +74,8 @@ export const StorePage: React.FC = () => {
             </p>
           </div>
           <button type="button" className="btn btn-primary" onClick={openDrawer}>
-            <ShoppingBag size={18} aria-hidden="true" />
-            Abrir mi bolsa
+            <ShoppingCart size={18} aria-hidden="true" />
+            Ver carrito
           </button>
         </div>
       </section>
@@ -114,7 +144,7 @@ export const StorePage: React.FC = () => {
         </div>
       </section>
 
-      {/* IN-STORE COFFEE & BEVERAGE MENU */}
+      {/* IN-STORE COFFEE & BEVERAGE MENU (TABBED & ORGANIZED) */}
       <section className="cafe-menu-band" aria-labelledby="cafe-menu-heading">
         <div className="container">
           <div className="cafe-menu-head">
@@ -125,73 +155,216 @@ export const StorePage: React.FC = () => {
               </p>
             </div>
             <span className="cafe-menu-note">
-              <Coffee size={16} aria-hidden="true" /> Disponible en nuestra sede física
+              <Coffee size={16} aria-hidden="true" /> Carta disponible en nuestra sede física
             </span>
           </div>
 
-          <div className="cafe-columns">
-            {CAFE_MENU.map((group) => (
-              <div key={group.id} className="cafe-column">
-                <h3>{group.title}</h3>
-                <ul className="cafe-list">
-                  {group.items.map((item) => (
-                    <li key={item.name} className="cafe-list-row">
-                      <div className="cafe-item-name">
-                        <span>{item.name}</span>
-                        {item.note && <small>{item.note}</small>}
+          <div
+            className="cafe-tabs"
+            role="tablist"
+            aria-label="Categorías de bebidas de la cafetería"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={cafeTab === 'cafe'}
+              className={`filter-pill ${cafeTab === 'cafe' ? 'is-active' : ''}`}
+              onClick={() => setCafeTab('cafe')}
+            >
+              Café
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={cafeTab === 'specialty'}
+              className={`filter-pill ${cafeTab === 'specialty' ? 'is-active' : ''}`}
+              onClick={() => setCafeTab('specialty')}
+            >
+              Chai, Matcha y Cacao
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={cafeTab === 'infusions'}
+              className={`filter-pill ${cafeTab === 'infusions' ? 'is-active' : ''}`}
+              onClick={() => setCafeTab('infusions')}
+            >
+              Infusiones y Aromáticas
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={cafeTab === 'refreshers'}
+              className={`filter-pill ${cafeTab === 'refreshers' ? 'is-active' : ''}`}
+              onClick={() => setCafeTab('refreshers')}
+            >
+              Frías y Refrescantes
+            </button>
+          </div>
+
+          <div className="cafe-board" role="tabpanel">
+            {cafeTab === 'cafe' && (
+              <div className="cafe-split-grid">
+                <div className="cafe-block">
+                  <h3>Café caliente</h3>
+                  <ul className="cafe-drink-list">
+                    {CAFE_HOT_COFFEE.map((item) => (
+                      <li key={item.name} className="cafe-drink-item">
+                        <div className="cafe-drink-top">
+                          <strong>{item.name}</strong>
+                          <span className="cafe-drink-dots" aria-hidden="true" />
+                          <span className="cafe-drink-price num">{item.price}</span>
+                        </div>
+                        <p>{item.description}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="cafe-block">
+                  <h3>Café frío</h3>
+                  <ul className="cafe-drink-list">
+                    {CAFE_COLD_COFFEE.map((item) => (
+                      <li key={item.name} className="cafe-drink-item">
+                        <div className="cafe-drink-top">
+                          <strong>{item.name}</strong>
+                          <span className="cafe-drink-dots" aria-hidden="true" />
+                          <span className="cafe-drink-price num">{item.price}</span>
+                        </div>
+                        <p>{item.description}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            )}
+
+            {cafeTab === 'specialty' && (
+              <div className="cafe-matrix-wrap">
+                <div className="cafe-matrix-head" aria-hidden="true">
+                  <span>Bebida</span>
+                  <span>Caliente</span>
+                  <span>Frío</span>
+                </div>
+                <ul className="cafe-matrix-list">
+                  {CAFE_SPECIALTY_DUAL.map((item) => (
+                    <li key={item.name} className="cafe-matrix-row">
+                      <div className="cafe-matrix-info">
+                        <strong>{item.name}</strong>
+                        <p>{item.description}</p>
                       </div>
-                      <span className="cafe-item-dots" aria-hidden="true" />
-                      <strong className="cafe-item-price num">{item.price}</strong>
+                      <span className="cafe-matrix-price num" data-label="Caliente">
+                        {item.hotPrice}
+                      </span>
+                      <span className="cafe-matrix-price num" data-label="Frío">
+                        {item.coldPrice ?? '—'}
+                      </span>
                     </li>
                   ))}
                 </ul>
-                {group.footnote && <p className="cafe-group-footnote">{group.footnote}</p>}
               </div>
-            ))}
+            )}
+
+            {cafeTab === 'infusions' && (
+              <div className="cafe-infusions-panel">
+                <div className="cafe-infusions-header">
+                  <div>
+                    <h3>Tés, infusiones y aromáticas</h3>
+                    <p>Preparadas en prensa con flores, hojas y frutas naturales.</p>
+                  </div>
+                  <div className="cafe-price-seal num" aria-label={`Precio único ${CAFE_INFUSIONS_PRICE}`}>
+                    <span>Precio único</span>
+                    <strong>{CAFE_INFUSIONS_PRICE}</strong>
+                  </div>
+                </div>
+
+                <div className="cafe-split-grid">
+                  <div className="cafe-block">
+                    <h4>Tés e infusiones</h4>
+                    <ul className="cafe-drink-list">
+                      {CAFE_INFUSIONS.map((item) => (
+                        <li key={item.name} className="cafe-drink-item">
+                          <strong>{item.name}</strong>
+                          <p>{item.notes}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="cafe-block">
+                    <h4>Aromáticas naturales</h4>
+                    <ul className="cafe-drink-list">
+                      {CAFE_AROMATICAS.map((item) => (
+                        <li key={item.name} className="cafe-drink-item">
+                          <strong>{item.name}</strong>
+                          <p>{item.notes}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {cafeTab === 'refreshers' && (
+              <div className="cafe-split-grid">
+                <div className="cafe-block">
+                  <h3>Frutos rojos</h3>
+                  <ul className="cafe-drink-list">
+                    {CAFE_REFRESHERS.map((item) => (
+                      <li key={item.name} className="cafe-drink-item">
+                        <div className="cafe-drink-top">
+                          <strong>{item.name}</strong>
+                          <span className="cafe-drink-dots" aria-hidden="true" />
+                          <span className="cafe-drink-price num">{item.price}</span>
+                        </div>
+                        <p>{item.description}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="cafe-slate-box">
+                  <h3>Embotelladas y adiciones</h3>
+                  <ul className="cafe-drink-list">
+                    {CAFE_BOTTLED.map((item) => (
+                      <li key={item.name} className="cafe-drink-item">
+                        <div className="cafe-drink-top">
+                          <strong>{item.name}</strong>
+                          <span className="cafe-drink-dots" aria-hidden="true" />
+                          <span className="cafe-drink-price num">{item.price}</span>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            )}
+
+            <div className="cafe-addons-bar">
+              <span>Personaliza tu bebida:</span>
+              <span className="num">Leche de almendras +$4.500</span>
+              <span aria-hidden="true">·</span>
+              <span className="num">Shot de espresso +$3.000</span>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* DELIVERY STEPS + FAQS + CHANNELS */}
+      {/* EDITORIAL ORDERING STEPS + FAQS + CHANNELS */}
       <section className="page-band">
         <div className="container">
-          <div className="delivery-steps-grid">
-            <div className="info-card">
-              <ShoppingBag size={22} aria-hidden="true" />
-              <h3>1. Arma tu bolsa</h3>
-              <p>
-                Elige entre las 30 referencias del catálogo directo: croissants dulces, salados,
-                Millessant, Crookie, galletas o pan de banano.
-              </p>
-            </div>
-
-            <div className="info-card">
-              <Truck size={22} aria-hidden="true" />
-              <h3>2. Domicilio o tienda</h3>
-              <p>
-                Selecciona envío a domicilio en Bogotá o pasar a recoger directamente en nuestra
-                croissanterie de Puente Largo.
-              </p>
-            </div>
-
-            <div className="info-card">
-              <Clock size={22} aria-hidden="true" />
-              <h3>3. Confirmación ágil</h3>
-              <p>
-                Enviamos tu resumen listo por WhatsApp al{' '}
-                <span className="num">{DISPLAY_PHONE}</span> para confirmar disponibilidad y valor
-                del envío.
-              </p>
-            </div>
-
-            <div className="info-card">
-              <Flame size={22} aria-hidden="true" />
-              <h3>4. Punto crujiente</h3>
-              <p>
-                Si quieres revivir un croissant clásico o salado en casa, dale 3 minutos en horno
-                o airfryer a 160 °C.
-              </p>
-            </div>
+          <div className="editorial-steps-section">
+            <h2>Cómo pedir en 4AM</h2>
+            <ol className="editorial-steps-row">
+              {ORDER_STEPS.map((step) => (
+                <li key={step.number} className="editorial-step">
+                  <span className="editorial-step-num num">{step.number}</span>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </li>
+              ))}
+            </ol>
           </div>
 
           <div className="faq-social-grid">

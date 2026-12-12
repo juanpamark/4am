@@ -64,7 +64,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         ) : (
           <div
             className="menu-card-stepper"
-            aria-label={`Cantidad de ${product.name} en tu bolsa`}
+            aria-label={`Cantidad de ${product.name} en tu carrito`}
           >
             <button
               type="button"

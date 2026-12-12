@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { Menu, ShoppingBag, X } from 'lucide-react';
+import { Menu, ShoppingCart, X } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 import { useStore } from '../context/store';
 import { formatCOP } from '../data/catalog';
@@ -108,12 +108,12 @@ export const SiteHeader: React.FC = () => {
             onClick={openDrawer}
             aria-label={
               totalUnits > 0
-                ? `Abrir bolsa con ${totalUnits} productos, subtotal ${formatCOP(subtotal)}`
-                : 'Abrir bolsa de pedido'
+                ? `Abrir carrito con ${totalUnits} productos, subtotal ${formatCOP(subtotal)}`
+                : 'Abrir carrito'
             }
           >
-            <ShoppingBag size={18} aria-hidden="true" />
-            <span className="cart-trigger-label">Bolsa</span>
+            <ShoppingCart size={17} strokeWidth={1.85} aria-hidden="true" />
+            <span className="cart-trigger-label">Carrito</span>
             {totalUnits > 0 && (
               <>
                 <span className="cart-trigger-badge num">{totalUnits}</span>
@@ -146,17 +146,17 @@ export const SiteHeader: React.FC = () => {
           <ul className="mobile-nav-list">
             <li>
               <a href="/#menu" onClick={handleMenuAnchorClick}>
-                Menú completo (30 productos)
+                Menú
               </a>
             </li>
             <li>
               <NavLink to="/tienda" onClick={() => setMobileMenuOpen(false)}>
-                Tienda en Puente Largo, Historia y Cafetería
+                Tienda e Historia
               </NavLink>
             </li>
             <li>
               <NavLink to="/cotizar" onClick={() => setMobileMenuOpen(false)}>
-                Cotizar eventos y desayunos corporativos
+                Eventos y Corporativos
               </NavLink>
             </li>
           </ul>

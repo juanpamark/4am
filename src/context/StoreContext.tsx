@@ -110,7 +110,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       showToast(
         qty > 1
           ? `Agregaste ${qty} × ${product.name}`
-          : `Agregaste ${product.name} a tu bolsa`
+          : `Agregaste ${product.name} a tu carrito`
       );
     },
     [showToast]

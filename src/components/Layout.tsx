@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
-import { Check, ShoppingBag } from 'lucide-react';
+import { Check, ShoppingCart } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 import { OrderDrawer } from './OrderDrawer';
 import { SiteHeader } from './SiteHeader';
@@ -86,7 +86,7 @@ export const Layout: React.FC = () => {
             <h4>Catálogo</h4>
             <ul>
               <li>
-                <Link to="/#menu">Menú completo</Link>
+                <Link to="/#menu">Menú</Link>
               </li>
               <li>
                 <Link to="/producto/croissant-de-almendras">Croissant de Almendras</Link>
@@ -177,8 +177,8 @@ export const Layout: React.FC = () => {
             <span>Listo para pedir por WhatsApp</span>
           </div>
           <button type="button" className="btn btn-primary" onClick={openDrawer}>
-            <ShoppingBag size={16} aria-hidden="true" />
-            Ver bolsa
+            <ShoppingCart size={16} aria-hidden="true" />
+            Ver carrito
           </button>
         </div>
       )}
