@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Coffee,
@@ -57,6 +57,22 @@ const ORDER_STEPS = [
 export const StorePage: React.FC = () => {
   const { openDrawer } = useStore();
   const [cafeTab, setCafeTab] = useState<CafeTab>('cafe');
+  const cafeTabsRef = useRef<HTMLDivElement | null>(null);
+
+  const handleSelectCafeTab = (nextTab: CafeTab) => {
+    const el = cafeTabsRef.current;
+    if (el) {
+      const headerOffset = window.innerWidth <= 640 ? 74 : 84;
+      const rect = el.getBoundingClientRect();
+      if (rect.top < headerOffset) {
+        const targetY = Math.max(0, Math.round(window.scrollY + rect.top - headerOffset));
+        window.requestAnimationFrame(() => {
+          window.scrollTo({ top: targetY, behavior: 'smooth' });
+        });
+      }
+    }
+    setCafeTab(nextTab);
+  };
 
   return (
     <div className="inner-page">
@@ -145,7 +161,7 @@ export const StorePage: React.FC = () => {
       </section>
 
       {/* IN-STORE COFFEE & BEVERAGE MENU (TABBED & ORGANIZED) */}
-      <section className="cafe-menu-band" aria-labelledby="cafe-menu-heading">
+      <section id="cafeteria" className="cafe-menu-band" aria-labelledby="cafe-menu-heading">
         <div className="container">
           <div className="cafe-menu-head">
             <div>
@@ -160,6 +176,7 @@ export const StorePage: React.FC = () => {
           </div>
 
           <div
+            ref={cafeTabsRef}
             className="cafe-tabs"
             role="tablist"
             aria-label="Categorías de bebidas de la cafetería"
@@ -169,7 +186,7 @@ export const StorePage: React.FC = () => {
               role="tab"
               aria-selected={cafeTab === 'cafe'}
               className={`filter-pill ${cafeTab === 'cafe' ? 'is-active' : ''}`}
-              onClick={() => setCafeTab('cafe')}
+              onClick={() => handleSelectCafeTab('cafe')}
             >
               Café
             </button>
@@ -178,7 +195,7 @@ export const StorePage: React.FC = () => {
               role="tab"
               aria-selected={cafeTab === 'specialty'}
               className={`filter-pill ${cafeTab === 'specialty' ? 'is-active' : ''}`}
-              onClick={() => setCafeTab('specialty')}
+              onClick={() => handleSelectCafeTab('specialty')}
             >
               Chai, Matcha y Cacao
             </button>
@@ -187,7 +204,7 @@ export const StorePage: React.FC = () => {
               role="tab"
               aria-selected={cafeTab === 'infusions'}
               className={`filter-pill ${cafeTab === 'infusions' ? 'is-active' : ''}`}
-              onClick={() => setCafeTab('infusions')}
+              onClick={() => handleSelectCafeTab('infusions')}
             >
               Infusiones y Aromáticas
             </button>
@@ -196,7 +213,7 @@ export const StorePage: React.FC = () => {
               role="tab"
               aria-selected={cafeTab === 'refreshers'}
               className={`filter-pill ${cafeTab === 'refreshers' ? 'is-active' : ''}`}
-              onClick={() => setCafeTab('refreshers')}
+              onClick={() => handleSelectCafeTab('refreshers')}
             >
               Frías y Refrescantes
             </button>

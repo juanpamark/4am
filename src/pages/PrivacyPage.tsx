@@ -42,7 +42,7 @@ export const PrivacyPage: React.FC = () => {
             <h2>2. Datos recolectados y almacenamiento local</h2>
             <p>
               Esta aplicación guarda temporalmente tu carrito y tus datos de entrega (nombre,
-              teléfono, dirección, localidad, barrio y notas) únicamente en el almacenamiento local
+              teléfono, ubicación de entrega y notas) únicamente en el almacenamiento local
               (<code>localStorage</code>) de tu navegador para agilizar tu experiencia. Al pulsar
               el botón de WhatsApp, esa información se transfiere directamente en un mensaje hacia
               la línea oficial {DISPLAY_PHONE}.

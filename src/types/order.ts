@@ -1,4 +1,4 @@
-import { formatCOP, STORE_INFO, UNKNOWN_LOCALIDAD } from '../data/catalog';
+import { formatCOP, STORE_INFO } from '../data/catalog';
 
 export type DeliveryMode = 'domicilio' | 'recoger';
 
@@ -16,8 +16,6 @@ export interface CustomerDetails {
   deliveryMode: DeliveryMode;
   name: string;
   phone: string;
-  localidad: string;
-  barrio: string;
   address: string;
   pickupTime: string;
   notes: string;
@@ -74,21 +72,10 @@ export function formatWhatsAppOrderMessage(
       lines.push(`*Hora estimada de recogida:* ${customer.pickupTime.trim()}`);
     }
   } else {
-    const locationParts: string[] = [];
-    if (customer.localidad && customer.localidad !== UNKNOWN_LOCALIDAD) {
-      locationParts.push(customer.localidad);
-    }
-    if (customer.barrio.trim()) {
-      locationParts.push(`Barrio ${customer.barrio.trim()}`);
-    }
-
     lines.push('*Modalidad:* Domicilio en Bogotá');
     lines.push(`*Nombre:* ${customer.name.trim() || 'Por confirmar'}`);
     lines.push(`*Celular:* ${customer.phone.trim() || 'Por confirmar'}`);
-    lines.push(`*Dirección:* ${customer.address.trim() || 'Por confirmar'}`);
-    if (locationParts.length > 0) {
-      lines.push(`*Zona:* ${locationParts.join(' · ')}`);
-    }
+    lines.push(`*Ubicación:* ${customer.address.trim() || 'Por confirmar'}`);
     lines.push('_Quedo atento(a) al valor del domicilio y confirmación de disponibilidad._');
   }
 
@@ -125,7 +112,7 @@ export function formatWhatsAppQuoteMessage(quote: EventQuoteDetails): string {
   lines.push('*Datos de contacto:*');
   lines.push(`• Nombre / Empresa: ${quote.name.trim() || 'Por confirmar'}`);
   lines.push(`• Celular: ${quote.phone.trim() || 'Por confirmar'}`);
-  lines.push(`• Dirección de entrega: ${quote.address.trim() || 'Por definir'}`);
+  lines.push(`• Ubicación de entrega: ${quote.address.trim() || 'Por definir'}`);
 
   if (quote.notes.trim()) {
     lines.push(`• Notas: ${quote.notes.trim()}`);

@@ -12,13 +12,10 @@ import {
   X,
 } from 'lucide-react';
 import {
-  BOGOTA_LOCALIDADES,
   DISPLAY_PHONE,
   formatCOP,
   getProductById,
   STORE_INFO,
-  suggestLocalidadFromBarrio,
-  UNKNOWN_LOCALIDAD,
   WHATSAPP_NUMBER,
 } from '../data/catalog';
 import { useStore } from '../context/store';
@@ -99,7 +96,7 @@ export const OrderDrawer: React.FC = () => {
     }
 
     if (!hasValidAddress) {
-      setValidationHint('Ingresa tu dirección exacta de entrega en Bogotá.');
+      setValidationHint('Ingresa tu ubicación de entrega en Bogotá.');
       addressRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       addressRef.current?.focus();
       return;
@@ -108,11 +105,6 @@ export const OrderDrawer: React.FC = () => {
     setValidationHint(null);
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
   };
-
-  const suggestedLocalidad =
-    !isPickup && customer.localidad === UNKNOWN_LOCALIDAD
-      ? suggestLocalidadFromBarrio(customer.barrio)
-      : null;
 
   const quickSuggestions = QUICK_SUGGESTION_IDS.map((id) => getProductById(id)).filter(
     (p): p is NonNullable<typeof p> => Boolean(p)
@@ -302,61 +294,19 @@ export const OrderDrawer: React.FC = () => {
                   </label>
 
                   {!isPickup ? (
-                    <>
-                      <label className="form-field">
-                        <span>Localidad</span>
-                        <select
-                          value={customer.localidad}
-                          onChange={(e) => handleFieldChange({ localidad: e.target.value })}
-                        >
-                          <option value={UNKNOWN_LOCALIDAD}>{UNKNOWN_LOCALIDAD}</option>
-                          {BOGOTA_LOCALIDADES.map((loc) => (
-                            <option key={loc} value={loc}>
-                              {loc}
-                            </option>
-                          ))}
-                        </select>
-                      </label>
-
-                      <label className="form-field">
-                        <span>
-                          Barrio <small className="field-optional">(opcional)</small>
-                        </span>
-                        <input
-                          type="text"
-                          placeholder="Ej. Pasadena, Niza..."
-                          value={customer.barrio}
-                          onChange={(e) => handleFieldChange({ barrio: e.target.value })}
-                        />
-                      </label>
-
-                      {suggestedLocalidad && (
-                        <div className="form-field form-field-full">
-                          <button
-                            type="button"
-                            className="localidad-suggest-chip"
-                            onClick={() => handleFieldChange({ localidad: suggestedLocalidad })}
-                          >
-                            ¿Tu localidad es <strong>{suggestedLocalidad}</strong>? Tocar para
-                            elegir
-                          </button>
-                        </div>
-                      )}
-
-                      <label className="form-field form-field-full">
-                        <span>Dirección exacta</span>
-                        <input
-                          ref={addressRef}
-                          type="text"
-                          required
-                          minLength={4}
-                          autoComplete="street-address"
-                          placeholder="Ej. Cra 54 # 103B-50 Apto 301"
-                          value={customer.address}
-                          onChange={(e) => handleFieldChange({ address: e.target.value })}
-                        />
-                      </label>
-                    </>
+                    <label className="form-field form-field-full">
+                      <span>Ubicación de entrega</span>
+                      <input
+                        ref={addressRef}
+                        type="text"
+                        required
+                        minLength={4}
+                        autoComplete="street-address"
+                        placeholder="Ej. Cra 54 # 103B-50 Apto 301"
+                        value={customer.address}
+                        onChange={(e) => handleFieldChange({ address: e.target.value })}
+                      />
+                    </label>
                   ) : (
                     <label className="form-field form-field-full">
                       <span>
@@ -398,7 +348,9 @@ export const OrderDrawer: React.FC = () => {
               </div>
               <div className="drawer-total-shipping">
                 <span>{isPickup ? 'Recoger en tienda' : 'Domicilio en Bogotá'}</span>
-                <span>{isPickup ? 'Sin costo (Puente Largo)' : 'Por confirmar según barrio'}</span>
+                <span>
+                  {isPickup ? 'Sin costo (Puente Largo)' : 'Por confirmar según ubicación'}
+                </span>
               </div>
             </div>
 

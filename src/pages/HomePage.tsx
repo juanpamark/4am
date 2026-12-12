@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowDown,
@@ -38,7 +38,33 @@ function normalizeSearch(value: string): string {
 export const HomePage: React.FC = () => {
   const [filter, setFilter] = useState<MenuFilter>('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const menuAnchorRef = useRef<HTMLDivElement | null>(null);
   const { openDrawer, totalUnits } = useStore();
+
+  const scrollToMenuAnchorIfScrolledPast = () => {
+    const anchor = menuAnchorRef.current;
+    if (!anchor) return;
+    const headerOffset = window.innerWidth <= 640 ? 66 : 74;
+    const rect = anchor.getBoundingClientRect();
+    if (rect.top < headerOffset - 4) {
+      const targetY = Math.max(0, Math.round(window.scrollY + rect.top - headerOffset));
+      window.requestAnimationFrame(() => {
+        window.scrollTo({ top: targetY, behavior: 'smooth' });
+      });
+    }
+  };
+
+  const handleSelectFilter = (nextFilter: MenuFilter) => {
+    scrollToMenuAnchorIfScrolledPast();
+    setFilter(nextFilter);
+  };
+
+  const handleSearchChange = (value: string) => {
+    if (value.trim().length > 0) {
+      scrollToMenuAnchorIfScrolledPast();
+    }
+    setSearchQuery(value);
+  };
 
   const normalizedQuery = normalizeSearch(searchQuery);
 
@@ -101,7 +127,7 @@ export const HomePage: React.FC = () => {
               <ArrowDown size={18} aria-hidden="true" />
             </button>
             <Link to="/cotizar" className="btn btn-hero-ghost">
-              Eventos y pedidos
+              Eventos
             </Link>
           </div>
         </div>
@@ -216,6 +242,7 @@ export const HomePage: React.FC = () => {
             )}
           </div>
 
+          <div ref={menuAnchorRef} className="menu-filter-anchor" aria-hidden="true" />
           <div className="menu-filter-sticky">
             <div className="menu-controls-row">
               <div
@@ -228,7 +255,7 @@ export const HomePage: React.FC = () => {
                   role="tab"
                   aria-selected={filter === 'all'}
                   className={`filter-pill ${filter === 'all' ? 'is-active' : ''}`}
-                  onClick={() => setFilter('all')}
+                  onClick={() => handleSelectFilter('all')}
                 >
                   Todo ({ALL_CATALOG_PRODUCTS.length})
                 </button>
@@ -239,7 +266,7 @@ export const HomePage: React.FC = () => {
                     role="tab"
                     aria-selected={filter === category}
                     className={`filter-pill ${filter === category ? 'is-active' : ''}`}
-                    onClick={() => setFilter(category)}
+                    onClick={() => handleSelectFilter(category)}
                   >
                     {CATEGORY_LABELS[category]} ({PRODUCTS_BY_CATEGORY[category].length})
                   </button>
@@ -251,7 +278,7 @@ export const HomePage: React.FC = () => {
                 <input
                   type="search"
                   value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onChange={(e) => handleSearchChange(e.target.value)}
                   placeholder="Buscar en el menú..."
                   aria-label="Buscar producto en el menú"
                 />

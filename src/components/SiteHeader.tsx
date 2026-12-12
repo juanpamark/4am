@@ -52,7 +52,8 @@ export const SiteHeader: React.FC = () => {
   };
 
   return (
-    <header className={`site-header ${isTransparent ? 'is-over-hero' : 'is-solid'}`}>
+    <>
+      <header className={`site-header ${isTransparent ? 'is-over-hero' : 'is-solid'}`}>
       <div className="container header-inner">
         <Link
           to="/"
@@ -162,6 +163,15 @@ export const SiteHeader: React.FC = () => {
           </ul>
         </div>
       )}
-    </header>
+      </header>
+
+      {mobileMenuOpen && (
+        <div
+          className="mobile-nav-backdrop"
+          aria-hidden="true"
+          onClick={() => setMobileMenuOpen(false)}
+        />
+      )}
+    </>
   );
 };

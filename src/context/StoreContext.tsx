@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { getProductById, type Product, UNKNOWN_LOCALIDAD } from '../data/catalog';
+import { getProductById, type Product } from '../data/catalog';
 import {
   type CartItem,
   type CustomerDetails,
@@ -15,8 +15,6 @@ const DEFAULT_CUSTOMER: CustomerDetails = {
   deliveryMode: 'domicilio',
   name: '',
   phone: '',
-  localidad: UNKNOWN_LOCALIDAD,
-  barrio: '',
   address: '',
   pickupTime: '',
   notes: '',

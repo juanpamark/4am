@@ -379,7 +379,7 @@ export const BulkQuotePage: React.FC = () => {
 
                 <label className="form-field form-field-full">
                   <span>
-                    Dirección de entrega <small className="field-optional">(opcional)</small>
+                    Ubicación de entrega <small className="field-optional">(opcional)</small>
                   </span>
                   <input
                     type="text"
